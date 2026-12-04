@@ -28,7 +28,7 @@ The proxy speaks **native ZVT over TCP** — no proprietary framing or translati
                    |                                               |
   +-------+  TCP   |   +---------------------+   TCP   +------+    |
   |  ECR  |<------>|   |   SENVEND Proxy     |<------->|  PT  |    |
-  |       | :20000 |   |   (ZVT Proxy Mode)  |         |      |    |
+  |       | :20001 |   |   (ZVT Proxy Mode)  |         |      |    |
   +-------+        |   +---------------------+         +------+    |
                    |                                               |
                    +-----------------------------------------------+
@@ -36,7 +36,7 @@ The proxy speaks **native ZVT over TCP** — no proprietary framing or translati
 
 The proxy sits between the ECR and the PT on the same device. Both connections use TCP with the standard ZVT wire format.
 
-- **ECR → Proxy** — The ECR connects to the proxy's TCP port (default `20000`). This is the only endpoint the ECR needs to know about.
+- **ECR → Proxy** — The ECR connects to the proxy's TCP port (default `20001`). This is the only endpoint the ECR needs to know about.
 - **Proxy → PT** — The proxy maintains a TCP connection to the payment terminal via `localhost`.
 
 ### Key characteristics
@@ -209,7 +209,7 @@ You configure ZVT Proxy Mode yourself on [my.senvend.com](https://my.senvend.com
 | Option | Description | Default |
 |--------|-------------|---------|
 | Enable | Enable or disable the proxy TCP server. | Disabled |
-| Port | TCP port the proxy listens on for incoming ECR connections. | `20000` |
+| Port | TCP port the proxy listens on for incoming ECR connections. | `20001` |
 
 ### Feature delegation
 
